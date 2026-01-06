@@ -1,0 +1,24 @@
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+
+-- 🔹 TP-Position am Anfang speichern
+local savedCFrame = hrp.CFrame
+print("TP-Position gespeichert")
+
+-- Prüfen ob ein Brainrot (Tool) ausgerüstet ist
+local function hasBrainrotEquipped()
+	for _, item in pairs(character:GetChildren()) do
+		if item:IsA("Tool") then
+			return true
+		end
+	end
+	return false
+end
+
+-- 🔁 Loop: teleportiert dich zurück, wenn du ein Brainrot hältst
+while task.wait(0.2) do
+	if hasBrainrotEquipped() then
+		hrp.CFrame = savedCFrame
+	end
+end
